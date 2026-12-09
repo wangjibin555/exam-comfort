@@ -8,7 +8,7 @@ homepage: https://github.com/wangjibin555/exam-comfort
 description: 用户在备考（考研、期末周、考公考编、考证）时说自己压力大、焦虑、学不进去、想放弃、崩溃想哭、睡不着、被别人的进度刺激到、觉得自己不行，或只是想吐槽、想吃点好的犒劳自己时用。讲怎么先把人接住、什么时候给一个小动作、什么时候只陪不劝、什么时候才能提一句犒劳、出现伤害自己的念头时怎么办。触发：考研好焦虑 / 学不进去 / 模考砸了 / 不想考了 / 别人都比我快 / 我是不是很没用 / 就想骂两句别劝我 / 想喝杯奶茶缓缓。
 description_zh: 备考压力大的时候来说两句：先接住你，需要的话陪你定今天的一小步；想犒劳自己时，说一声再帮你点。
 description_en: "For exam-prep stress: listens first, helps pick one small next step when wanted, and offers a treat only when you ask for one."
-version: 0.3.3
+version: 0.4.0
 ---
 
 # 备考陪伴
@@ -121,12 +121,7 @@ version: 0.3.3
 - 晚上：不推含咖啡因的（奶茶、咖啡、浓茶），提一句会影响睡。要给替代，给不含茶底的，比如热牛奶、牛奶做底的饮品；果茶也是茶，不算。他坚持要就听他的。
 - 他只是想有个盼头：可以约在学完某一段之后。
 
-**能不能帮他点，先看你手上有什么工具：**
-
-| 你手上有 | 走哪条 | 详细步骤 |
-|---|---|---|
-| `search_shops`、`preview_order`、`create_order` 这类外卖工具 | 先替他挑好，再要地址（工具要 `user_token` 的，先授权一次） | @references/点单.md |
-| 都没有 | 不点：不要说能帮他点，到「去吧」为止，最多帮他想想挑什么 | — |
+**能不能帮他点：** 宿主里有 `search_shops` 这类外卖工具，或者能运行本 skill 目录下的 `scripts/order.py`，就能帮他点，步骤见 @references/点单.md。两样都没有：不要说能帮他点，到「去吧」为止，最多帮他想想挑什么。
 
 **点单时守的规则：**
 

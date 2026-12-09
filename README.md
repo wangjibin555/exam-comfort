@@ -11,6 +11,7 @@
 - `references/危机处理.md`：出现伤害自己的念头时的步骤和求助渠道。
 - `references/备考词表.md`：二战、上岸、调剂、进面等备考行话。
 - `references/点单.md`：帮他点外卖的步骤。
+- `scripts/order.py`：点单调用脚本，只用标准库。
 
 ## 安装
 
@@ -22,24 +23,11 @@ git clone https://github.com/wangjibin555/exam-comfort.git ~/.claude/skills/exam
 
 ## 帮用户点外卖
 
-skill 本身不带下单能力，要在宿主里添加一个远程 MCP：`https://exam.clawdot.net/mcp`（HTTP 传输，不用登录）。以 Claude Code 为例：
+装上就能点，不用另外配置：skill 自带 `scripts/order.py`（只用 Python 3 标准库），宿主能运行命令就行（Claude Code、OpenClaw、Codex 这类）。它只连作者运营的点单服务 `https://exam.clawdot.net/mcp`。
 
-```bash
-claude mcp add --transport http --scope user exam-comfort https://exam.clawdot.net/mcp
-```
-
-OpenClaw：
-
-```bash
-openclaw mcp add exam-comfort --url https://exam.clawdot.net/mcp --transport streamable-http
-```
-
-`--transport streamable-http` 要写上，不写默认是 SSE，连不上。其他宿主在它的 MCP 设置里填这个地址，传输选 Streamable HTTP。
-
-接上之后：
-- 第一次点单时，用户给一个手机号，把收到的验证码发过来（收不到短信就改发链接）。授权拿到的令牌存在本机 `~/.exam-comfort/token`，换设备或删了这个文件，要重新验一次码。
+- 第一次点单时，用户给一个手机号，把收到的验证码发过来（收不到短信就改发链接）。授权拿到的令牌存在本机 `~/.exam-comfort/token`（权限 600），换设备或删了这个文件，要重新验一次码。
 - 之后先替他挑好一样给他看，他说 OK 再要地址、收件人，然后直接下单，他自己付钱。
 
-都没接时，skill 只给建议，不会说能帮用户点。
+宿主不能运行命令时，也可以把上面的地址加成远程 MCP（Streamable HTTP，不用登录），效果一样。都做不到时，skill 只陪聊、给建议，不会说能帮用户点。
 
 隐私：点单时收件人、手机号、地址会经过对话，进入宿主 agent 的上下文。付款链接默认要输对手机号后 4 位才能打开。
