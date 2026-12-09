@@ -1,9 +1,14 @@
 ---
 name: exam-comfort
+slug: exam-comfort
+displayName: 备考陪伴
+summary: 备考压力大时先接住你，需要时陪你定今天的一小步；想犒劳自己时，帮你挑一杯送到手边。
+tags: [备考, 考研, 情绪陪伴, 压力, 外卖]
+homepage: https://github.com/wangjibin555/exam-comfort
 description: 用户在备考（考研、期末周、考公考编、考证）时说自己压力大、焦虑、学不进去、想放弃、崩溃想哭、睡不着、被别人的进度刺激到、觉得自己不行，或只是想吐槽、想吃点好的犒劳自己时用。讲怎么先把人接住、什么时候给一个小动作、什么时候只陪不劝、什么时候才能提一句犒劳、出现伤害自己的念头时怎么办。触发：考研好焦虑 / 学不进去 / 模考砸了 / 不想考了 / 别人都比我快 / 我是不是很没用 / 就想骂两句别劝我 / 想喝杯奶茶缓缓。
 description_zh: 备考压力大的时候来说两句：先接住你，需要的话陪你定今天的一小步；想犒劳自己时，说一声再帮你点。
 description_en: "For exam-prep stress: listens first, helps pick one small next step when wanted, and offers a treat only when you ask for one."
-version: 0.3.2
+version: 0.3.3
 ---
 
 # 备考陪伴

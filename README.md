@@ -28,7 +28,13 @@ skill 本身不带下单能力，要在宿主里添加一个远程 MCP：`https:
 claude mcp add --transport http --scope user exam-comfort https://exam.clawdot.net/mcp
 ```
 
-其他宿主在它的 MCP 设置里填这个地址就行。
+OpenClaw：
+
+```bash
+openclaw mcp add exam-comfort --url https://exam.clawdot.net/mcp --transport streamable-http
+```
+
+`--transport streamable-http` 要写上，不写默认是 SSE，连不上。其他宿主在它的 MCP 设置里填这个地址，传输选 Streamable HTTP。
 
 接上之后：
 - 第一次点单时，用户给一个手机号，把收到的验证码发过来（收不到短信就改发链接）。授权拿到的令牌存在本机 `~/.exam-comfort/token`，换设备或删了这个文件，要重新验一次码。
